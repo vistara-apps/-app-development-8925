@@ -12,36 +12,173 @@
   }
 
   h1 {
-    @apply text-4xl font-semibold;
+    @apply text-4xl font-semibold tracking-tight;
   }
 
   h2 {
-    @apply text-2xl font-semibold;
+    @apply text-2xl font-semibold tracking-tight;
   }
 
   h3 {
-    @apply text-xl font-semibold;
+    @apply text-xl font-semibold tracking-tight;
+  }
+
+  h4 {
+    @apply text-lg font-medium;
+  }
+
+  p {
+    @apply text-gray-200 leading-relaxed;
+  }
+
+  a {
+    @apply text-primary hover:text-primary-light transition-colors duration-150;
   }
 }
 
 @layer components {
+  /* Button Styles */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg font-medium transition-all duration-150 shadow-button focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-sm {
+    @apply px-3 py-2 text-sm;
+  }
+
+  .btn-md {
+    @apply px-4 py-2.5 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
   .btn-primary {
-    @apply bg-primary hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-150;
+    @apply btn btn-lg bg-primary hover:bg-primary-light text-white focus:ring-primary;
   }
 
   .btn-secondary {
-    @apply bg-surface hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-150;
+    @apply btn btn-lg bg-surface hover:bg-surface-light text-white focus:ring-gray-500;
   }
 
   .btn-accent {
-    @apply bg-accent hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-150;
+    @apply btn btn-lg bg-accent hover:bg-accent-light text-white focus:ring-accent;
   }
 
+  .btn-outline {
+    @apply btn btn-lg bg-transparent border-2 border-gray-600 hover:border-gray-400 text-white focus:ring-gray-500;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-full;
+  }
+
+  /* Card Styles */
   .card {
-    @apply bg-surface rounded-lg p-6 shadow-card;
+    @apply bg-surface rounded-lg p-6 shadow-card border border-gray-800 transition-shadow duration-200 hover:shadow-card-hover;
+  }
+
+  .card-hover {
+    @apply hover:bg-surface-light cursor-pointer;
+  }
+
+  .card-compact {
+    @apply p-4;
+  }
+
+  .card-header {
+    @apply flex items-center justify-between mb-6;
+  }
+
+  .card-title {
+    @apply text-lg font-semibold text-white;
+  }
+
+  .card-footer {
+    @apply flex items-center justify-between mt-6 pt-4 border-t border-gray-700;
+  }
+
+  /* Form Styles */
+  .form-group {
+    @apply mb-6;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-gray-300 mb-2;
   }
 
   .input-field {
-    @apply bg-surface border border-gray-600 rounded-md px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+    @apply w-full bg-surface border border-gray-600 rounded-md px-4 py-3 text-white placeholder-gray-400 
+    focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent
+    disabled:opacity-60 disabled:cursor-not-allowed
+    transition-colors duration-150;
+  }
+
+  .input-error {
+    @apply border-red-500 focus:ring-red-500;
+  }
+
+  .error-message {
+    @apply mt-1 text-sm text-red-400;
+  }
+
+  .input-success {
+    @apply border-green-500 focus:ring-green-500;
+  }
+
+  .success-message {
+    @apply mt-1 text-sm text-green-400;
+  }
+
+  /* Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply bg-primary bg-opacity-20 text-primary;
+  }
+
+  .badge-accent {
+    @apply bg-accent bg-opacity-20 text-accent;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-500 bg-opacity-20 text-yellow-400;
+  }
+
+  .badge-error {
+    @apply bg-red-500 bg-opacity-20 text-red-400;
+  }
+
+  .badge-gray {
+    @apply bg-gray-500 bg-opacity-20 text-gray-400;
+  }
+
+  /* Skeleton Loader */
+  .skeleton {
+    @apply animate-pulse bg-gray-700 rounded;
+  }
+
+  /* Toast Notifications */
+  .toast {
+    @apply fixed right-4 top-4 z-50 p-4 rounded-lg shadow-lg max-w-md animate-slide-left;
+  }
+
+  .toast-success {
+    @apply bg-accent text-white;
+  }
+
+  .toast-error {
+    @apply bg-red-500 text-white;
+  }
+
+  .toast-warning {
+    @apply bg-yellow-500 text-white;
+  }
+
+  .toast-info {
+    @apply bg-primary text-white;
   }
 }
